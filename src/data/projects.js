@@ -1,19 +1,22 @@
 // Ganti deskripsi, status, screenshot, dan URL berdasarkan kondisi project yang sebenarnya.
 export const projects = [
   {
-    id: "jobmatch",
+    id: "bindala-bantuin",
     number: "01",
-    title: "JobMatch.ID",
+    title: "Bindala: Bantuin",
     category: "Web Application",
     year: "2026",
-    status: "In Development",
+    status: "Production",
     description:
-      "A job matching platform designed to connect candidates with relevant opportunities through a more focused digital experience.",
+      "An interactive, Neo-Brutalism-inspired e-commerce platform offering programming assignment assistance (Web, Flutter, Python/ML, C++, and Arduino IDE) for students and the general public. Built using Tailwind CSS v4 and native JavaScript (following Clean Architecture principles).",
     role: "Full-stack development",
-    stack: ["React", "Python", "FastAPI", "Database"],
+    stack: ["Tailwind", "JavaScript", "Database"],
     image: "/images/projects/jobmatch.svg",
     imageAlt: "Abstract JobMatch.ID project preview",
-    links: { demo: "", github: "" },
+    links: {
+      demo: "https://bantuin.bindala.my.id",
+      github: "https://github.com/Bagus550/bantuin-bindala.git",
+    },
     featured: true,
   },
   {
@@ -24,12 +27,12 @@ export const projects = [
     year: "2026",
     status: "In Development",
     description:
-      "A motorcycle care companion focused on maintenance records, vehicle information, and timely spare-part replacement reminders.",
+      "A smart motorcycle maintenance assistant mobile application built with Flutter, utilizing Clean Architecture and the BLoC pattern. Features include hybrid spare-part tracking (based on both mileage and time), automatic odometer scanning via on-device OCR (ML Kit), service predictions based on a moving average, and an offline-first storage system (SQLite) that synchronizes with the cloud.",
     role: "Application development",
     stack: ["Flutter", "Dart", "Firebase"],
     image: "/images/projects/motocare.svg",
     imageAlt: "Abstract MotoCare project preview",
-    links: { demo: "", github: "" },
+    links: { demo: "", github: "https://github.com/Bagus550/motocare-app.git" },
     featured: true,
   },
   {
@@ -51,7 +54,19 @@ export const projects = [
 ];
 
 export const socialLinks = [
-  { label: "GitHub", href: "https://github.com/", handle: "github.com/yourusername" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", handle: "linkedin.com/in/yourusername" },
-  { label: "Email", href: "mailto:hello@example.com", handle: "hello@example.com" },
+  {
+    label: "GitHub",
+    href: "https://github.com/Bagus550",
+    handle: "github.com/Bagus550",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/bagus-setiawan-437730434/",
+    handle: "linkedin.com/in/bagus-setiawan-437730434/",
+  },
+  {
+    label: "Email",
+    href: "mailto:baguscomp7@gmail.com",
+    handle: "hello@example.com",
+  },
 ];
