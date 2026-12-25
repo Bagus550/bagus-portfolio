@@ -11,8 +11,9 @@ export const projects = [
       "An interactive, Neo-Brutalism-inspired e-commerce platform offering programming assignment assistance (Web, Flutter, Python/ML, C++, and Arduino IDE) for students and the general public. Built using Tailwind CSS v4 and native JavaScript (following Clean Architecture principles).",
     role: "Full-stack development",
     stack: ["Tailwind", "JavaScript", "Database"],
+    useWebPreview: true,
     image: "/images/projects/jobmatch.svg",
-    imageAlt: "Abstract JobMatch.ID project preview",
+    imageAlt: "Bindala Bantuin website preview",
     links: {
       demo: "https://bantuin.bindala.my.id",
       github: "https://github.com/Bagus550/bantuin-bindala.git",
@@ -47,8 +48,9 @@ export const projects = [
     role: "Game development",
     stack: ["Flutter", "JavaScript", "JSON"],
     image: "/images/projects/bindala.svg",
+    useWebPreview: true,
     imageAlt: "Abstract Bindala Undercover project preview",
-    links: { demo: "", github: "" },
+    links: { demo: "https://games.bindala.my.id", github: "" },
     featured: true,
   },
 ];

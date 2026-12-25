@@ -1,5 +1,46 @@
 import { ArrowUpRight, Github } from "lucide-react";
+import { useState, useEffect } from "react";
 import Reveal from "./Reveal";
+
+function WebPreviewImage({ url, alt }) {
+  const [imgSrc, setImgSrc] = useState(null);   // null = fetching, string = ready, false = error
+  const [imgLoaded, setImgLoaded] = useState(false);
+
+  useEffect(() => {
+    const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(url)}&screenshot=true&meta=false`;
+    fetch(apiUrl)
+      .then((r) => r.json())
+      .then((json) => {
+        const src = json?.data?.screenshot?.url;
+        setImgSrc(src || false);
+      })
+      .catch(() => setImgSrc(false));
+  }, [url]);
+
+  return (
+    <span className="web-preview-wrapper">
+      {!imgLoaded && imgSrc !== false && (
+        <span className="web-preview-skeleton" aria-hidden="true" />
+      )}
+      {imgSrc && (
+        <img
+          src={imgSrc}
+          alt={alt}
+          width="1280"
+          height="800"
+          className={`web-preview-img${imgLoaded ? " web-preview-img--visible" : ""}`}
+          onLoad={() => setImgLoaded(true)}
+          onError={() => setImgSrc(false)}
+        />
+      )}
+      {imgSrc === false && (
+        <span className="web-preview-error" aria-label="Preview unavailable">
+          <span aria-hidden="true">↗</span> {url.replace(/^https?:\/\//, "")}
+        </span>
+      )}
+    </span>
+  );
+}
 
 export default function ProjectCard({ project, index }) {
   const hasDemo = Boolean(project.links.demo);
@@ -16,7 +57,11 @@ export default function ProjectCard({ project, index }) {
           rel={hasDemo ? "noreferrer" : undefined}
           aria-label={`${project.title} project preview`}
         >
-          <img src={project.image} alt={project.imageAlt} loading="lazy" />
+          {project.useWebPreview && hasDemo ? (
+            <WebPreviewImage url={project.links.demo} alt={project.imageAlt} />
+          ) : (
+            <img src={project.image} alt={project.imageAlt} loading="lazy" />
+          )}
           <span className="project-card__open">
             <ArrowUpRight size={18} aria-hidden="true" />
           </span>
