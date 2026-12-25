@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800">
+  <rect width="1280" height="800" fill="#f5f0e8"/>
+
+  <!-- browser chrome -->
+  <rect width="1280" height="52" fill="#e8e3db"/>
+  <circle cx="22" cy="26" r="7" fill="#e06c75"/>
+  <circle cx="42" cy="26" r="7" fill="#e5c07b"/>
+  <circle cx="62" cy="26" r="7" fill="#98c379"/>
+  <rect x="90" y="14" width="860" height="24" rx="4" fill="#d8d2c8"/>
+  <text x="520" y="31" fill="#888" font-family="monospace" font-size="12" text-anchor="middle">bantuin.bindala.my.id</text>
+
+  <!-- page content hint -->
+  <rect x="60" y="100" width="340" height="20" rx="3" fill="#d0c8ba"/>
+  <rect x="60" y="135" width="520" height="52" rx="3" fill="#c8bfb0"/>
+  <rect x="60" y="200" width="480" height="52" rx="3" fill="#c8bfb0"/>
+  <rect x="60" y="270" width="160" height="40" rx="3" fill="#2b2b2b"/>
+  <rect x="236" y="270" width="160" height="40" rx="3" fill="none" stroke="#2b2b2b" stroke-width="2"/>
+
+  <rect x="680" y="80" width="540" height="360" rx="6" fill="#e0dbd2" stroke="#c8c0b4" stroke-width="1.5"/>
+  <rect x="680" y="80" width="540" height="36" rx="6" fill="#d4cfc6"/>
+  <rect x="696" y="96" width="300" height="8" rx="2" fill="#b8b2a8"/>
+
+  <text x="640" y="720" fill="#b8b0a4" font-family="monospace" font-size="13" letter-spacing="3" text-anchor="middle">BANTUIN.BINDALA.MY.ID</text>
+</svg>

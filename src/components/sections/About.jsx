@@ -11,7 +11,7 @@ export default function About() {
       />
       <div className="about-grid">
         <Reveal className="about-label">
-          <span className="mono">ABOUT / BAGUS</span>
+          <span className="mono">ABOUT / BAGUS SETIAWAN</span>
           <span className="about-index">01—04</span>
         </Reveal>
         <Reveal className="about-copy" delay={0.08}>
@@ -21,7 +21,7 @@ export default function About() {
           </p>
           <p>
             My interests span web development, backend systems, and mobile
-            applications. I enjoy the process behind a product — from breaking
+            applications. I enjoy the process behind a product - from breaking
             down a problem and exploring possible solutions to building,
             testing, and refining the result.
           </p>

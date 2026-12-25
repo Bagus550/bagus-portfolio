@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Github, Lock } from "lucide-react";
 import Reveal from "./Reveal";
 
 export default function ProjectCard({ project, index }) {
@@ -51,7 +51,14 @@ export default function ProjectCard({ project, index }) {
                 <Github size={14} /> Source code <ArrowUpRight size={14} />
               </a>
             )}
-            {!hasDemo && !hasGithub && <span className="project-note">Links coming soon</span>}
+            {project.privateRepo && (
+              <span className="project-note project-note--private">
+                <Lock size={11} aria-hidden="true" /> Private repository
+              </span>
+            )}
+            {!hasDemo && !hasGithub && !project.privateRepo && (
+              <span className="project-note">Links coming soon</span>
+            )}
           </div>
         </div>
       </article>

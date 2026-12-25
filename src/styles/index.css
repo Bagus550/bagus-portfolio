@@ -107,8 +107,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-card__links a { display: inline-flex; align-items: center; gap: 5px; color: var(--text); font-size: 11px; }
 .project-card__links a:hover { color: var(--secondary); }
 .project-note { color: var(--muted); font-size: 11px; }
+.project-note--private { display: inline-flex; align-items: center; gap: 5px; }
 
-/* Web screenshot previews: crop from top so the header of the site is visible */
+/* Web screenshot previews: crop from top-center so the site header is visible */
 .web-preview-img { object-position: top center !important; }
 
 .expertise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }

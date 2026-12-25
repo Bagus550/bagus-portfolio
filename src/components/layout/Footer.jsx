@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
-        <a className="brand" href="#home">BAGUS<span>.</span>DEV</a>
+        <a className="brand" href="#home">BAGUS SETIAWAN</a>
         <p>Designed with intention. Built with curiosity.</p>
         <div className="footer__links">
           {socialLinks.map((item) => (
@@ -16,7 +16,7 @@ export default function Footer() {
           <a href="#home">Back to top <ArrowUp size={13} /></a>
         </div>
         <div className="footer__bottom mono">
-          <span>© {new Date().getFullYear()} BAGUS</span>
+          <span>© {new Date().getFullYear()} BAGUS SETIAWAN</span>
           <span>INDONESIA · BUILT WITH REACT</span>
         </div>
       </div>
