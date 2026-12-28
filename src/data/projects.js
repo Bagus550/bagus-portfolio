@@ -12,7 +12,7 @@ export const projects = [
     role: "Full-stack development",
     stack: ["Tailwind", "JavaScript", "Database"],
     useWebPreview: true,
-    image: "/images/projects/bindala-bantuin-preview.svg",
+    image: "/images/projects/bindala-bantuin-preview.png",
     imageAlt: "Bindala Bantuin website preview",
     links: {
       demo: "https://bantuin.bindala.my.id",
@@ -49,7 +49,7 @@ export const projects = [
     role: "Game development",
     stack: ["Flutter", "JavaScript", "JSON"],
     useWebPreview: true,
-    image: "/images/projects/bindala-undercover-preview.svg",
+    image: "/images/projects/bindala-undercover-preview.png",
     imageAlt: "Bindala Undercover website preview",
     links: { demo: "https://games.bindala.my.id", github: "" },
     featured: true,

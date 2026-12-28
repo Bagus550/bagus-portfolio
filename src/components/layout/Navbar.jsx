@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion as Motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
@@ -8,7 +9,30 @@ const links = [
   { label: "Journey", href: "#journey" },
 ];
 
+/* Nav link with animated underline — signals interactivity without glow or color shift */
+function NavLink({ href, children }) {
+  const reduceMotion = useReducedMotion();
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <a
+      href={href}
+      className="nav-link"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {children}
+      <Motion.span
+        className="nav-link__line"
+        animate={reduceMotion ? {} : { scaleX: hovered ? 1 : 0 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </a>
+  );
+}
+
 export default function Navbar() {
+  const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -27,15 +51,30 @@ export default function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
+    <header className={`site-header${scrolled ? " site-header--scrolled" : ""}`}>
       <nav className="nav-shell container" aria-label="Main navigation">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Bagus home">
+        {/* Brand fades in on mount — anchors the page identity */}
+        <Motion.a
+          className="brand"
+          href="#home"
+          onClick={closeMenu}
+          aria-label="Bagus home"
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={reduceMotion ? undefined : { opacity: 1 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        >
           BAGUS<span>.</span>DEV
-        </a>
+        </Motion.a>
 
         <div className="desktop-nav">
-          {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
-          <a className="nav-contact" href="#contact">Let's talk <ArrowUpRight size={14} /></a>
+          {links.map((link) => (
+            <NavLink key={link.href} href={link.href}>
+              {link.label}
+            </NavLink>
+          ))}
+          <a className="nav-contact" href="#contact">
+            Let's talk <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
 
         <button
@@ -49,14 +88,17 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <div className={`mobile-nav ${menuOpen ? "mobile-nav--open" : ""}`}>
+      <div
+        className={`mobile-nav${menuOpen ? " mobile-nav--open" : ""}`}
+        aria-hidden={!menuOpen}
+      >
         {links.map((link, index) => (
           <a key={link.href} href={link.href} onClick={closeMenu}>
             <span className="mono">0{index + 1}</span>{link.label}
           </a>
         ))}
         <a href="#contact" onClick={closeMenu}>
-          <span className="mono">05</span>Let's talk <ArrowUpRight size={16} />
+          <span className="mono">05</span>Let's talk <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
     </header>
